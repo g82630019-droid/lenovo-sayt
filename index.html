@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LENOVO SERVICE — Ovqatlar va Mashinalar Olami</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --card: #151c2c;
+            --gold: #f59e0b;
+            --gold-hover: #fbbf24;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: radial-gradient(circle at top, #1e293b 0%, #0b0f19 80%);
+            text-align: center;
+            padding: 60px 20px 40px;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 25px;
+            font-size: 1.1rem;
+        }
+
+        .tg-main-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #0b0f19;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.05rem;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);
+            transition: 0.3s;
+        }
+
+        .tg-main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(245, 158, 11, 0.45);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 35px 20px 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid #28334a;
+            padding: 12px 26px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--gold);
+            color: #0b0f19;
+            border-color: var(--gold);
+        }
+
+        /* Grid */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid #232d42;
+            border-radius: 18px;
+            padding: 25px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+        }
+
+        .card-tag {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--gold);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #232d42;
+            padding-top: 15px;
+        }
+
+        .price {
+            font-weight: 800;
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .order-link {
+            color: #fff;
+            background: #2563eb;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .order-link:hover {
+            background: #1d4ed8;
+        }
+
+        /* Info Banner */
+        .info-box {
+            background: linear-gradient(135deg, #1e293b, #151c2c);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .info-box h2 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #1e293b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="badge">⚡️ RASMIY PLATFORMA</div>
+        <h1>LENOVO SERVICE</h1>
+        <p>Eng mazali milliy va jahon taomlarini tezkor yetkazib berish hamda eng zamonaviy avtomobillar katalogi!</p>
+        <a href="https://t.me" target="_blank" class="tg-main-btn">
+            🤖 Telegram Botga Kirish
+        </a>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterItems('all', this)">🔥 Barchasi</button>
+        <button class="tab-btn" onclick="filterItems('food', this)">🍔 Ovqatlar olami</button>
+        <button class="tab-btn" onclick="filterItems('car', this)">🚗 Mashinalar olami</button>
+    </div>
+
+    <div class="container">
+        <div class="grid" id="itemsGrid">
+            <!-- Ovqatlar -->
+            <div class="card" data-type="food">
+                <div class="card-top"><span class="card-icon">🍛</span><span class="card-tag">🇺🇿 O'zbek taomi</span>
+                </div>
+                <h3>To'y oshi</h3>
+                <p>Haqiqiy choyxona va to'y oshi, qo'y go'shti, mayiz va no'xat bilan tayyorlangan.</p>
+                <div class="card-footer">
+                    <span class="price">35,000 so'm</span>
+                    <a href="https://t.me" target="_blank" class="order-link">Buyurtma</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="food">
+                <div class="card-top"><span class="card-icon">🍫</span><span class="card-tag">🇦🇪 Dubay</span></div>
+                <h3>Dubay shokoladi</h3>
+                <p>Xurmo, pista pastasi va qarsildoq kunafadan tayyorlangan mashhur shokolad.</p>
+                <div class="card-footer">
+                    <span class="price">65,000 so'm</span>
+                    <a href="https://t.me" target="_blank" class="order-link">Buyurtma</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="food">
+                <div class="card-top"><span class="card-icon">🍕</span><span class="card-tag">🇮🇹 Italiya</span></div>
+                <h3>Pizza Pepperoni</h3>
+                <p>Issiq pishloq, dudlangan kolbasa va maxsus italyan sousi uyg'unligi.</p>
+                <div class="card-footer">
+                    <span class="price">68,000 so'm</span>
+                    <a href="https://t.me" target="_blank" class="order-link">Buyurtma</a>
+                </div>
+            </div>
+
+            <!-- Mashinalar -->
+            <div class="card" data-type="car">
+                <div class="card-top"><span class="card-icon">⚡️</span><span class="card-tag">🇨🇳 Xitoy • 218
+                        o.k.</span></div>
+                <h3>BYD Song Plus</h3>
+                <p>Gibrid / Elektro krossover. 1100+ km zaxira masofasi va zamonaviy salon.</p>
+                <div class="card-footer">
+                    <span class="price">350 – 410 mln</span>
+                    <a href="https://t.me" target="_blank" class="order-link">Batafsil</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="car">
+                <div class="card-top"><span class="card-icon">🚘</span><span class="card-tag">🇺🇿 O'zbekiston • 253
+                        o.k.</span></div>
+                <h3>Chevrolet Malibu 2</h3>
+                <p>2.0 L Turbo dvigatel, biznes-klass darajasidagi tezkor va hashamatli sedan.</p>
+                <div class="card-footer">
+                    <span class="price">370 – 420 mln</span>
+                    <a href="https://t.me" target="_blank" class="order-link">Batafsil</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="car">
+                <div class="card-top"><span class="card-icon">🏎</span><span class="card-tag">🇩🇪 Germaniya • 625
+                        o.k.</span></div>
+                <h3>BMW M5 Competition</h3>
+                <p>0 dan 100 km/soatgacha 3.3 soniyada chiqadigan haqiqiy sport sedani.</p>
+                <div class="card-footer">
+                    <span class="price">1.5 – 1.9 mlrd</span>
+                    <a href="https://t.me" target="_blank" class="order-link">Batafsil</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h2>📍 Filiallarimiz va Aloqa</h2>
+            <p>Keles shahri (Markaziy ko'cha), Yunusobod, Chilonzor va Sergeli filiallarimiz har kuni xizmatingizda!</p>
+            <p>☎️ Telefon: <strong>+998 90 123 45 67</strong> | 🕒 Ish vaqti: <strong>09:00 – 23:00</strong></p>
+            <a href="https://t.me" target="_blank" class="tg-main-btn">Bot orqali bog'lanish</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 LENOVO SERVICE. Barcha huquqlar himoyalangan.
+    </footer>
+
+    <script>
+        function filterItems(type, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.card').forEach(card => {
+                if (type === 'all' || card.dataset.type === type) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });     
+        }
